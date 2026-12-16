@@ -2,7 +2,7 @@
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Ayla’s Treasury — Mother &amp; Child Keepsake Jewelry</title>
   <meta name="description" content="Classy, warm rose-gold keepsake jewelry celebrating the bond between mother and child. Every piece carries a timeless Latin name and printed story card." />
 
@@ -34,10 +34,12 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { font-family: var(--font-sans); background: var(--bg-ivory); color: var(--brown-900); -webkit-font-smoothing: antialiased; }
-    body { min-height: 100vh; overflow-x: hidden; line-height: 1.65; }
+    html { font-family: var(--font-sans); background: var(--bg-ivory); color: var(--brown-900); -webkit-font-smoothing: antialiased; overflow-x: clip; max-width: 100%; }
+    body { min-height: 100vh; overflow-x: clip; max-width: 100%; line-height: 1.65; }
+    .hero-grid > *, .story-grid > *, .products-grid > *, .qv-grid > *, .form-grid-2 > *, .promise-grid > *, .hero-pillars > * { min-width: 0; }
     a { color: inherit; text-decoration: none; }
     button, input, select, textarea { font-family: inherit; color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
     img { display: block; max-width: 100%; }
 
     .container { width: 100%; max-width: var(--max-w); margin-inline: auto; padding-inline: 1.5rem; }
@@ -411,8 +413,149 @@
       position: fixed; bottom: 1.25rem; left: 50%; transform: translate(-50%, 140%);
       z-index: 300; background: var(--brown-900); color: #fff; padding: 0.75rem 1.35rem;
       border-radius: 999px; font-size: 0.84rem; opacity: 0; transition: all 0.25s ease;
+      max-width: calc(100vw - 2rem); text-align: center;
     }
     .toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+    /* Mobile Bottom Thumb-Zone Dock */
+    .mobile-dock {
+      display: none;
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 120;
+      background: rgba(251, 248, 244, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 0.45rem 0.6rem calc(0.45rem + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.25rem;
+    }
+    .dock-item {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 0.2rem; min-height: 48px; border-radius: 10px; border: none; background: transparent;
+      color: var(--brown-700); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.02em;
+      cursor: pointer; position: relative; transition: color 0.18s ease, background-color 0.18s ease;
+    }
+    .dock-item:active { background: var(--bg-beige); color: var(--brown-900); }
+    .dock-item.is-accent { background: var(--brown-900); color: #fff; }
+    .dock-badge {
+      position: absolute; top: 4px; right: calc(50% - 19px);
+      min-width: 18px; height: 18px; padding-inline: 4px;
+      border-radius: 999px; background: var(--rose-500); color: #fff;
+      font-size: 0.66rem; font-weight: 700; display: inline-grid; place-items: center;
+    }
+
+    /* Mobile-First Responsive Optimization (< 768px) */
+    @media (max-width: 767px) {
+      body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+      .mobile-dock { display: grid; }
+      .container { padding-inline: 1rem; }
+
+      .ribbon {
+        font-size: 0.7rem; letter-spacing: 0.04em; padding: 0.45rem 0.75rem; line-height: 1.35;
+      }
+      .nav-inner { height: 58px; gap: 0.75rem; }
+      .brand-name { font-size: 1.3rem; }
+      .brand-sub { font-size: 0.56rem; letter-spacing: 0.2em; }
+      .bag-btn { padding: 0.48rem 0.9rem; min-height: 40px; font-size: 0.8rem; }
+
+      .hero { padding-block: 1.35rem 2.25rem; }
+      .hero-grid { gap: 1.5rem; }
+      .hero-visual { order: -1; aspect-ratio: 16 / 10; border-radius: var(--radius-md); box-shadow: none; border: 1px solid var(--border); }
+      .hero-note { left: 0.75rem; right: 0.75rem; bottom: 0.75rem; padding: 0.6rem 0.85rem; }
+      .hero-note strong { font-size: 1rem; }
+      .eyebrow { font-size: 0.66rem; letter-spacing: 0.2em; }
+      .hero h1 { margin-top: 0.55rem; font-size: clamp(2rem, 8.8vw, 2.55rem); line-height: 1.06; }
+      .hero-copy { margin-top: 0.75rem; font-size: 0.93rem; line-height: 1.55; }
+      .hero-ctas { margin-top: 1.25rem; display: grid; grid-template-columns: 1fr; gap: 0.6rem; }
+      .hero-ctas .btn { width: 100%; min-height: 48px; }
+      .hero-pillars { margin-top: 1.4rem; padding-top: 1rem; gap: 0.65rem; }
+      .hero-pillars strong { font-size: 1.05rem; }
+      .hero-pillars span { font-size: 0.7rem; line-height: 1.3; display: block; }
+
+      .promise-bar { padding-block: 0.9rem; }
+      .promise-grid { gap: 0.55rem 0.65rem; font-size: 0.74rem; text-align: left; }
+
+      .section { padding-block: 2.5rem; }
+      .section-head { text-align: left; margin-bottom: 1.25rem; }
+      .section-title { font-size: clamp(1.75rem, 7vw, 2.2rem); }
+      .section-head p { font-size: 0.9rem; margin-top: 0.45rem; }
+
+      /* Single-row horizontal scroll-snap category pills */
+      .cat-pills {
+        flex-wrap: nowrap; justify-content: flex-start;
+        overflow-x: auto; -webkit-overflow-scrolling: touch;
+        scrollbar-width: none; scroll-snap-type: x proximity;
+        margin-inline: -1rem; padding-inline: 1rem; margin-bottom: 1.35rem;
+        gap: 0.45rem;
+      }
+      .cat-pills::-webkit-scrollbar { display: none; }
+      .cat-pill { flex: 0 0 auto; scroll-snap-align: start; min-height: 40px; padding: 0.5rem 1.05rem; font-size: 0.82rem; }
+
+      /* Compact horizontal app-style product cards on mobile */
+      .products-grid { grid-template-columns: 1fr; gap: 0.9rem; }
+      .product-card {
+        display: grid; grid-template-columns: 112px minmax(0, 1fr);
+        border-radius: 12px; box-shadow: none;
+      }
+      .product-card:hover { transform: none; box-shadow: none; }
+      .product-media { aspect-ratio: auto; min-height: 158px; height: 100%; }
+      .latin-tag { top: 0.45rem; left: 0.45rem; padding: 0.16rem 0.48rem; font-size: 0.58rem; letter-spacing: 0.06em; }
+      .story-btn { left: 0.45rem; right: 0.45rem; bottom: 0.45rem; padding: 0.34rem 0.5rem; font-size: 0.68rem; text-align: center; }
+      .product-body { padding: 0.8rem 0.85rem; gap: 0.25rem; }
+      .product-kicker { font-size: 0.64rem; }
+      .product-name { font-size: 1.25rem; }
+      .product-meaning { font-size: 0.84rem; }
+      .product-story {
+        font-size: 0.78rem; line-height: 1.42; margin-top: 0.15rem;
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      }
+      .variant-row { margin-top: 0.4rem; gap: 0.3rem; }
+      .variant-chip { min-height: 30px; padding: 0.22rem 0.52rem; font-size: 0.7rem; }
+      .product-foot { margin-top: 0.55rem; padding-top: 0.55rem; gap: 0.5rem; }
+      .price-tag { font-size: 1.25rem; }
+      .product-foot .btn-sm { min-height: 40px; padding: 0.45rem 0.9rem; font-size: 0.78rem; }
+
+      .story-grid { gap: 1.5rem; }
+      .story-photo { border-radius: var(--radius-md); box-shadow: none; border: 1px solid var(--border); }
+      .keepsake-card { padding: 1rem 1.1rem; }
+      .keepsake-card blockquote { font-size: 1.06rem; }
+
+      /* Bottom-sheet Cart Drawer & Modals */
+      .drawer-backdrop { align-items: flex-end; justify-content: center; }
+      .cart-drawer {
+        width: 100%; max-height: 88dvh; height: auto;
+        border-radius: 18px 18px 0 0;
+        box-shadow: 0 -14px 40px rgba(54, 39, 33, 0.25);
+      }
+      .cart-drawer::before {
+        content: ''; display: block; width: 40px; height: 4px;
+        border-radius: 999px; background: var(--brown-300); margin: 0.65rem auto 0;
+      }
+      .drawer-head { padding: 0.85rem 1.1rem; }
+      .drawer-head h2 { font-size: 1.35rem; }
+      .close-x { width: 40px; height: 40px; font-size: 1rem; }
+      .shipping-wrap { padding: 0.7rem 1.1rem; }
+      .cart-items { padding: 0.85rem 1.1rem; max-height: 40dvh; }
+      .qty-stepper button { width: 36px; height: 34px; }
+      .drawer-foot { padding: 0.95rem 1.1rem calc(1.1rem + env(safe-area-inset-bottom)); }
+      .promo-row input { font-size: 16px; min-height: 44px; }
+      .promo-row .btn-sm { min-height: 44px; }
+      #openCheckoutBtn { min-height: 48px; }
+
+      .modal-backdrop { align-items: flex-end; padding: 0; }
+      .modal-box {
+        max-width: 100%; max-height: 90dvh;
+        border-radius: 18px 18px 0 0;
+        padding: 1.15rem 1.1rem calc(1.25rem + env(safe-area-inset-bottom));
+      }
+      .f-group input, .f-group select, .f-group textarea { font-size: 16px; min-height: 46px; }
+      #checkoutForm .btn-primary { min-height: 48px; }
+
+      footer { padding-block: 2.25rem 2rem; }
+      .toast { bottom: calc(76px + env(safe-area-inset-bottom)); }
+    }
   </style>
 </head>
 <body>
@@ -619,6 +762,27 @@
 
   <div class="toast" id="toast" role="status"></div>
 
+  <!-- Mobile Thumb-Zone Bottom Bar -->
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a href="#collection" class="dock-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      <span>Collection</span>
+    </a>
+    <a href="#story" class="dock-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <span>Story</span>
+    </a>
+    <a href="#gifting" class="dock-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13"/><path d="M3 12h18"/><path d="M12 8H7.5a2.5 2.5 0 1 1 0-5C11 3 12 8 12 8Z"/><path d="M12 8h4.5a2.5 2.5 0 1 0 0-5C13 3 12 8 12 8Z"/></svg>
+      <span>Cards</span>
+    </a>
+    <button type="button" class="dock-item is-accent" id="mobileDockCartBtn" aria-label="Open shopping bag">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span>Bag</span>
+      <span class="dock-badge" id="mobileDockCount">0</span>
+    </button>
+  </nav>
+
   <script>
     (function () {
       'use strict';
@@ -785,6 +949,8 @@
         const count = cart.reduce((s, i) => s + i.qty, 0);
         document.getElementById('navCartCount').textContent = count;
         document.getElementById('drawerCount').textContent = count;
+        const dockCount = document.getElementById('mobileDockCount');
+        if (dockCount) dockCount.textContent = count;
 
         const { subtotal, discount, shipping, total, after } = calcTotals();
         const pct = Math.min(100, Math.round((after / FREE_SHIPPING) * 100));
@@ -869,6 +1035,8 @@
 
       const cartBackdrop = document.getElementById('cartBackdrop');
       document.getElementById('openCartBtn').addEventListener('click', () => cartBackdrop.classList.add('open'));
+      const mobileDockCartBtn = document.getElementById('mobileDockCartBtn');
+      if (mobileDockCartBtn) mobileDockCartBtn.addEventListener('click', () => cartBackdrop.classList.add('open'));
       document.getElementById('closeCartBtn').addEventListener('click', () => cartBackdrop.classList.remove('open'));
       cartBackdrop.addEventListener('click', (e) => { if (e.target === cartBackdrop) cartBackdrop.classList.remove('open'); });
       document.getElementById('closeStoryBtn').addEventListener('click', () => document.getElementById('storyModal').classList.remove('open'));
